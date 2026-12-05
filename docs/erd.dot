@@ -1,0 +1,39 @@
+digraph ERD {
+  graph [rankdir=LR, bgcolor="white", pad="0.4", nodesep="0.8", ranksep="1.6", fontname="Noto Sans CJK KR"];
+  node  [shape=plain, fontname="Noto Sans CJK KR", fontsize=13];
+  edge  [fontname="Noto Sans CJK KR", fontsize=12, color="#444444", penwidth=1.6, arrowsize=0.9];
+
+  genre [label=<
+  <table border="1" cellborder="0" cellspacing="0" cellpadding="6" color="#2F5597">
+    <tr><td bgcolor="#2F5597" colspan="3"><font color="white"><b>genre (장르)</b></font></td></tr>
+    <tr><td align="left"><b>PK</b></td><td align="left"><b><u>genre_id</u></b></td><td align="left">INTEGER</td></tr>
+    <tr><td></td><td align="left">genre_name</td><td align="left">TEXT, NOT NULL, UNIQUE</td></tr>
+    <tr><td></td><td align="left">description</td><td align="left">TEXT</td></tr>
+  </table>>];
+
+  director [label=<
+  <table border="1" cellborder="0" cellspacing="0" cellpadding="6" color="#2F5597">
+    <tr><td bgcolor="#2F5597" colspan="3"><font color="white"><b>director (감독)</b></font></td></tr>
+    <tr><td align="left"><b>PK</b></td><td align="left"><b><u>director_id</u></b></td><td align="left">INTEGER</td></tr>
+    <tr><td></td><td align="left">director_name</td><td align="left">TEXT, NOT NULL</td></tr>
+    <tr><td></td><td align="left">nationality</td><td align="left">TEXT</td></tr>
+    <tr><td></td><td align="left">birth_year</td><td align="left">INTEGER, CHECK</td></tr>
+  </table>>];
+
+  movie [label=<
+  <table border="1" cellborder="0" cellspacing="0" cellpadding="6" color="#C0392B">
+    <tr><td bgcolor="#C0392B" colspan="3"><font color="white"><b>movie (영화)</b></font></td></tr>
+    <tr><td align="left"><b>PK</b></td><td align="left"><b><u>movie_id</u></b></td><td align="left">INTEGER</td></tr>
+    <tr><td></td><td align="left">title</td><td align="left">TEXT, NOT NULL</td></tr>
+    <tr><td align="left"><font color="#C0392B"><b>FK</b></font></td><td align="left" port="g">genre_id</td><td align="left">INTEGER, NOT NULL</td></tr>
+    <tr><td align="left"><font color="#C0392B"><b>FK</b></font></td><td align="left" port="d">director_id</td><td align="left">INTEGER, NOT NULL</td></tr>
+    <tr><td></td><td align="left">release_year</td><td align="left">INTEGER, NOT NULL, CHECK</td></tr>
+    <tr><td></td><td align="left">running_time</td><td align="left">INTEGER, CHECK</td></tr>
+    <tr><td></td><td align="left">rating</td><td align="left">REAL, CHECK(0~10)</td></tr>
+    <tr><td></td><td align="left">summary</td><td align="left">TEXT</td></tr>
+    <tr><td></td><td align="left">created_at</td><td align="left">TEXT, DEFAULT now</td></tr>
+  </table>>];
+
+  genre    -> movie:g [arrowhead=crow, arrowtail=tee, dir=both, label="  1 : N  "];
+  director -> movie:d [arrowhead=crow, arrowtail=tee, dir=both, label="  1 : N  "];
+}
